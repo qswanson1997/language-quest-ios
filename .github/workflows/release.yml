@@ -1,0 +1,30 @@
+name: Send a TestFlight build to the App Store
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "App version (for example 1.1)"
+        required: true
+      build:
+        description: "Build number from TestFlight (for example 3)"
+        required: true
+      submit:
+        description: "Type yes to send to App Review; anything else only prepares the version"
+        required: true
+        default: "no"
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ID: "6837555215"
+      APP_VERSION: ${{ inputs.version }}
+      BUILD_NUMBER: ${{ inputs.build }}
+      SUBMIT: ${{ inputs.submit }}
+      NOTES_FILE: release/whats_new_${{ inputs.version }}.txt
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet pyjwt cryptography && python3 release/asc_release.py
