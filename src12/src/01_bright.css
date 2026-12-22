@@ -1,0 +1,34 @@
+/* ===== bright stars (1.1): a night-blue disc with a pale gold star; calm, no rays, no glare ===== */
+.brs{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1.5px dashed #b9a888;box-sizing:border-box;line-height:0;vertical-align:middle}
+.brs svg{width:74%;height:74%;fill:none;stroke:#b9a888;stroke-width:1.9;stroke-linejoin:round}
+.brs.on{border:0;background:#1a2550;box-shadow:0 0 0 1.5px #f3b62a}
+.brs.on svg{fill:#ffe9a6;stroke:#fff8e1;stroke-width:1.1}
+.brs.md{width:1.75rem;height:1.75rem;margin-left:.45rem}
+.brrow{display:flex;align-items:center;justify-content:center;margin-top:.18rem}.sfm .brrow .fm{margin:0 .3rem 0 0}.brrow .brs{width:1.2rem;height:1.2rem}
+/* trail map: one line under the Canoe Journey */
+.sum.brsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:-.35rem 0 .9rem;font-size:1.05rem;color:var(--ink)}
+.brsum .brs{margin-right:.45rem}.brsum small{flex-basis:100%;font-size:.92rem;font-weight:600;color:var(--muted);margin-top:.1rem}
+/* trail card: the one way in */
+.btn.brgo{background:#1a2550;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,233,166,.45),0 3px 0 #0c1330;min-height:3.9rem}
+.btn.brgo:active{box-shadow:inset 0 0 0 2px rgba(255,233,166,.45),0 0 0 #0c1330}
+.btn.brgo>span:last-child{text-align:left}.btn.brgo small{color:#e3e8fb}
+.btn.brgo .brs{width:2rem;height:2rem;margin-right:.7rem;background:#2a3a78}
+/* results card */
+.brbig{display:flex;justify-content:center;margin:.5rem 0 .3rem}
+.brs.xl{width:5.6rem;height:5.6rem;border-width:3px}.brs.xl svg{width:66%;height:66%;stroke-width:1.2}
+.brs.xl.on{background:radial-gradient(circle at 50% 45%,#2b3b7c,#141d43 72%);box-shadow:0 0 0 3px #f3b62a,0 0 0 7px rgba(243,182,42,.22);position:relative}
+.brs.xl.on svg{stroke-width:.8}
+.brbig.new .brs{animation:brin .7s .15s both cubic-bezier(.2,.8,.3,1.2)}.brbig.new .brs svg{animation:brstar .9s .55s both ease-out}
+@keyframes brin{from{transform:scale(.6);opacity:0}}
+@keyframes brstar{from{transform:scale(.4) rotate(-25deg);opacity:0}}
+.brcount{display:block;margin-top:.35rem;font-weight:700;color:var(--muted)}.brcount b{color:var(--ink)}
+.brres .btn.pri small{font-weight:700}.brres .btn.pri>span{text-align:left}
+/* during the run: a small star at the end of the sign dots; it goes dim when the bright star is out of reach this time */
+.pills.brp::after{content:"";flex:none;width:1.25rem;height:1.25rem;margin-left:.35rem;border-radius:50%;background:#1a2550 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8l2.75 5.75 6.3.85-4.6 4.4 1.15 6.25L12 17.05 6.4 20.05l1.15-6.25-4.6-4.4 6.3-.85z' fill='%23ffe9a6'/%3E%3C/svg%3E") center/72% no-repeat;box-shadow:0 0 0 1.5px #f3b62a}
+.pills.brp.out::after{background-color:rgba(13,26,41,.6);box-shadow:0 0 0 1.5px rgba(255,255,255,.55);opacity:.55;filter:grayscale(1)}
+@media (max-width:380px){.btn.brgo{padding-left:.6rem;padding-right:.6rem}.brs.xl{width:4.6rem;height:4.6rem}}
+@media (orientation:landscape) and (max-height:520px){.brs.xl{width:3.4rem;height:3.4rem}.brbig{margin:.2rem 0}}
+.brres .acts{grid-template-columns:1fr 1fr}.brres .acts .btn.pri,.brres .acts .btn:last-child:nth-child(2){grid-column:1/-1}
+@media (max-width:380px){.btn.brgo{font-size:1rem}.btn.brgo .brs{margin-right:.5rem}}
+html.big .brres .acts{grid-template-columns:1fr}
+

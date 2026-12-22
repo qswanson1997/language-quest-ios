@@ -1,0 +1,14 @@
+/* ===== 1.2 learning: the language under "which word" questions, notes on new-word cards, listening questions, the remember card ===== */
+#prompt .big+.lang.rl{margin-top:.05rem}
+.teach .note.nt{margin-top:.35rem}
+.card.teach.slim .pic{width:5.4rem;height:5.4rem}.card.teach.slim .cb{padding-top:.8rem}.card.teach.slim .chip{margin:.35rem 0 .1rem}.card.teach.slim .note.nt{font-size:.88rem;line-height:1.35;margin-top:.2rem}
+#prompt .hear{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:.3rem 0 .15rem}
+#prompt .hear button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:3rem;border:0;border-radius:1.5rem;padding:.3rem 1.1rem;margin:.15rem .25rem;font:inherit;font-weight:800;font-size:1.05rem;line-height:1.2;background:#17757c;color:#fff;cursor:pointer}
+#prompt .hear button .ic{width:1.4rem;height:1.4rem;margin-right:.45rem}
+#prompt .hear button.wr{background:var(--cream2);color:var(--ink)}
+.recall .wcp .pic{margin:.2rem 0 .1rem}
+.recall .ask{font-size:1.15rem;font-weight:700;line-height:1.35;margin:.6rem 0 .2rem;color:var(--ink)}
+.recall .two2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.recall .two2 .btn{white-space:nowrap;padding-left:.4rem;padding-right:.4rem}
+html.big .recall .two2 .btn{font-size:1.05rem}
+html.big #prompt .hear button{font-size:.88rem;padding:.3rem .75rem;margin:.1rem .15rem}html.big #prompt .hear button .ic{width:1.15rem;height:1.15rem;margin-right:.3rem}

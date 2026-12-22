@@ -1,0 +1,38 @@
+/* ===== second gameplay pass ===== */
+/* the campfire meter: a flame that fills as sparks are caught */
+.sparks .fl{position:relative;width:1.5rem;height:1.6rem;margin-right:.3rem;flex:none}
+.sparks .fl svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.sparks .f0{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.75);stroke-width:1.4}
+.sparks .f1{fill:#ffb629;stroke:#ffe08a;stroke-width:1.4}
+#sparks.lit{background:#8a3a10;color:#fff6d8;box-shadow:0 0 0 2px #ffd45a,0 0 14px 2px rgba(255,190,70,.75)}
+#sparks.lit .f1{fill:#ffd45a}
+#sparks.pop{animation:pop .6s both cubic-bezier(.2,.9,.3,1.3)}
+/* picture rows count as round pills */
+.pills i.pk{border-radius:50%;max-width:.75rem;flex:0 0 .75rem}
+.pills i.pk.cur{max-width:1.05rem;flex-basis:1.05rem}
+/* picture-only question */
+#prompt .big.pico canvas{width:4.2rem;height:4.2rem;margin:.2rem 0 .1rem}
+/* things to find: three pictures, a tick on each one found, and the word of the last one */
+#prompt .tray{display:flex;justify-content:center;margin:.25rem 0 .1rem}
+#prompt .tk{position:relative;margin:0 .45rem;line-height:0}
+#prompt .tk canvas{width:3.6rem;height:3.6rem;background:#fff;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--cream2)}
+#prompt .tk .tick{position:absolute;right:-.45rem;top:-.4rem;width:1.5rem;height:1.5rem;opacity:0;transform:scale(.3);transition:transform .3s cubic-bezier(.2,.9,.3,1.5),opacity .2s}
+#prompt .tk.got canvas{box-shadow:inset 0 0 0 3px #3f9a5b;background:#e3f4da}
+#prompt .tk.got .tick{opacity:1;transform:none}
+#prompt .gl{font-size:1.05rem;font-weight:700;line-height:1.4;min-height:1.4em;color:var(--muted)}
+#prompt .gl .word{font-size:1.25rem;font-weight:800;color:var(--ink,#1d1410)}
+#prompt .gl .mn{white-space:nowrap}
+@media (orientation:landscape) and (max-height:520px){#prompt .tk{margin:0 .25rem}#prompt .tk canvas{width:2.5rem;height:2.5rem}#prompt .big.pico canvas{width:3rem;height:3rem}#prompt .gl{font-size:.95rem}#prompt .gl .word{font-size:1.05rem}}
+@media (orientation:portrait) and (max-height:520px){#prompt .tk canvas{width:2.6rem;height:2.6rem}#prompt .big.pico canvas{width:3rem;height:3rem}}
+/* bright fire: on the results card, on the map beside the stars, on the trail card */
+.sparkline .ic{flex:none}.sparkline.lit{background:#8a3a10;box-shadow:0 0 0 2px var(--gold),0 0 14px rgba(255,180,60,.6);animation:pop .5s .5s both cubic-bezier(.2,.9,.3,1.3)}
+.sparkline.lit .ic{color:var(--gold);fill:var(--gold)}.sparkline:not(.lit) .ic{fill:none;color:#fff}
+.fm{flex:none;display:inline-flex;margin-left:.3rem;line-height:0}.fm .ic{width:1.25rem;height:1.25rem;fill:none;color:#b9a888}
+.fm.on .ic{fill:var(--gold);color:#b5560f}
+.sf{display:flex;align-items:center;justify-content:center}.sf .fm .ic{width:1.6rem;height:1.6rem}
+.sum .fmi{fill:var(--gold);color:#b5560f;stroke:none}.sum .nob{white-space:nowrap}.sum.sm2{font-size:.95rem;margin-top:-.15rem}
+.fin span+span{color:#ffe08a}
+.sfm{flex:none;display:flex;flex-direction:column;align-items:center}.sfm .fm{margin:.15rem 0 0}.sfm .fm .ic{width:1.15rem;height:1.15rem}
+.sparkline b{margin-left:.1rem}
+.spic .bigf{fill:var(--gold);color:#b5560f;padding:.45rem}
+

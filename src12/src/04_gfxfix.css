@@ -1,0 +1,69 @@
+/* ===== 1.1 graphics audit: fixes (numbers refer to out/AUDIT.md) ===== */
+/* 1 phone held sideways with a notch: the title no longer runs under the Settings button */
+@media (orientation:landscape) and (max-height:520px){
+  .title .hero{min-width:0}.title h1{font-size:clamp(2rem,calc((100vw - var(--sl) - var(--sr))*.07),3.6rem)}
+  .lnk{min-height:2.5rem}
+  html:not(.big) .tiles.t4 .tile{flex-direction:column;min-height:3.5rem;padding:.3rem .1rem;line-height:1.1}html:not(.big) .tiles.t4 .tile .ic{margin:0 0 .15rem}
+  /* 2 pause: all three settings in one row, nothing hidden under the buttons */
+  .pset{grid-template-columns:1fr 1fr 1fr;gap:.7rem}.pausec h2{font-size:1.45rem}
+  /* 3 campfire match: both rows of cards in view */
+  .mc{height:clamp(2.6rem,calc((100vh - 14.6rem - var(--st) - var(--sb))/2),6rem)}
+}
+/* 4 smallest phones: the Settings button stays on the screen */
+@media (max-width:340px){.title .gear{width:2.75rem;height:2.75rem;margin:-.55rem -.2rem -.45rem 0}.title{padding-left:calc(.7rem + var(--sl));padding-right:calc(.7rem + var(--sr))}}
+/* 5 Camp header on a small phone with Large text: the fire points no longer cover the heading */
+@media (max-width:360px){html.big .bar{padding-left:calc(.5rem + var(--sl));padding-right:calc(.5rem + var(--sr))}html.big .bar h2{font-size:1.35rem;margin-left:.5rem}html.big .campp .bar .fpill{font-size:1.1rem;min-height:2.6rem;padding:0 .6rem 0 .4rem;margin-left:.3rem}html.big .campp .bar .fpill .ic{width:1.1rem;height:1.2rem}}
+/* 6 teacher view: a word is never split in the middle; the "missed" count drops to its own line when there is no room */
+.tvr{flex-wrap:wrap}.tvr div{flex:1 1 6.5rem}.tvr b{overflow-wrap:normal;word-break:keep-all;line-height:1.4}.tvr em{max-width:none;white-space:nowrap;margin-left:auto}
+.tvp .btn.pri+.sum,.tvp .tvt+.sum{margin-top:.8rem}
+/* 7 hint beside the Ember button on narrow screens: smaller, so it is not cut and stays clear of the traveller */
+@media (max-width:360px){#hud.hasem #hint{font-size:.92rem;padding:.35rem .7rem;max-width:calc(100% - 8.6rem);border-radius:1.1rem}}
+@media (max-width:360px){html.big #hud.hasem #hint{font-size:.8rem;max-width:calc(100% - 8.2rem)}html.big #ember{padding:0 .6rem 0 .45rem}html.big #ember b{margin-left:.35rem}}
+/* 8 a long meaning never runs off the word card */
+.teachm{font-size:clamp(1.35rem,8.4vw,1.9rem);overflow-wrap:break-word}
+@media (min-width:480px){.teachm{font-size:1.9rem}}
+/* 9 Large text on short phones: the picture gives way so the word AND its meaning are in view without scrolling */
+@media (orientation:portrait) and (max-height:700px){html.big .card.teach .pic{width:5rem;height:5rem}html.big .teach .cb{padding-top:.8rem}html.big .teachw{font-size:clamp(1.7rem,9vw,2.3rem);line-height:1.35}html.big .teach .chip{margin:.35rem 0 .1rem}}
+/* 10 Large text, campfire match on short phones: all four rows in view */
+@media (orientation:portrait) and (max-height:620px){html.big .wide .acts{padding-top:.4rem;padding-bottom:.7rem}html.big .wide .acts .btn{min-height:2.7rem;font-size:.95rem;padding:.3rem .5rem}html.big .wide .eyebrow{font-size:.8rem}html.big .wide .cb{padding-bottom:.1rem}html.big .mc{height:clamp(2.5rem,calc((100vh - 17.2rem)/4),6.2rem)}html.big .match{gap:.35rem;margin-top:.3rem}}
+/* 11 journal tabs with Large text on a small phone */
+@media (max-width:360px){html.big .page .tabs button{font-size:.9rem}html.big .tabs .cnt{font-size:.74rem;white-space:nowrap}}
+/* 12 pause on the smallest phones: Pace, Sound and Music all in view */
+@media (orientation:portrait) and (max-height:660px){html:not(.big) .pausec .cb{padding-top:.8rem}html:not(.big) .pausec h2{font-size:1.45rem}html:not(.big) .pset{margin-top:.4rem}html:not(.big) .pset .set{margin-bottom:.5rem}html:not(.big) .pset .seg button{min-height:2.6rem}html:not(.big) .pausec .acts{gap:.45rem;padding-top:.5rem;padding-bottom:.8rem}html:not(.big) .pausec .acts .btn{min-height:2.9rem}html:not(.big) .pausec .acts .btn.pri{min-height:3.2rem}}
+/* the credit line stays on one line */
+@media (max-width:340px){.credit{font-size:.78rem}html.big .credit{font-size:.62rem}}
+/* 13 campfire match on phones with a notch and home bar: the card height allows for both */
+@media (orientation:portrait) and (max-width:639px){.mc{height:clamp(3.2rem,calc((100vh - 19rem - var(--st) - var(--sb))/4),6.2rem)}}
+@media (orientation:portrait) and (max-width:639px) and (min-height:621px){html.big .mc{height:clamp(3.2rem,calc((100vh - 19.5rem - var(--st) - var(--sb))/4),6.2rem)}}
+/* 14 Large text on the tallest phones: the start screen still fits without scrolling */
+@media (orientation:portrait) and (min-height:901px) and (max-height:980px) and (max-width:480px){html.big .title{padding-top:calc(.6rem + var(--st));padding-bottom:calc(.5rem + var(--sb))}html.big .title .hero{padding-top:.2rem;padding-bottom:.4rem}html.big .menu{gap:.5rem}}
+/* 15 Camp tabs: labels never under 14px; on the smallest phones three and two instead of five squeezed in a row */
+.campp .ctabs button{font-size:clamp(.8rem,3.75vw,.98rem)}
+@media (max-width:340px){.campp .ctabs{grid-template-columns:repeat(3,minmax(0,1fr))}.campp .ctabs button{font-size:.88rem;min-height:3.5rem}}
+/* 16 results card on phones: a little tighter, so the three words of the trail are in view more often */
+@media (orientation:portrait) and (max-height:900px){.res2 .learn{padding:.25rem .6rem}.res2 .learn canvas{width:2.5rem;height:2.5rem}.res2 .learns{gap:.3rem}.res2 .sub3{margin:.6rem 0 .3rem}.res2 .stars.lg .star{width:3rem;height:3rem}.res2 .lead{margin:.3rem 0}}
+/* 17 tablets held upright (iPad mini, iPad, iPad Air): type and cards grow with the screen, as they already do on the largest iPad */
+@media (min-width:700px) and (max-width:999px) and (min-height:900px){html{font-size:clamp(18px,2.85vw,27px)}html.big{font-size:clamp(22px,3.4vw,32px)}}
+/* 18 start screen: the line under the title keeps a darker edge, so it reads over pale skies too */
+.title .sub{text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.45)}
+/* 19 Large text on a tablet held sideways: the start screen fits, credit line included */
+@media (orientation:landscape) and (min-height:801px) and (max-height:1100px){html.big .title{padding-top:calc(.6rem + var(--st));padding-bottom:calc(.5rem + var(--sb))}html.big .title .hero{padding-top:2vh;padding-bottom:.4rem}html.big .menu{gap:.45rem}html.big .lnk{min-height:2.4rem}}
+/* 20 Canoe Journey: the word count at the top sits on the same dark pill as the spark counter, so it reads over bright clouds */
+#pills>b{background:rgba(13,26,41,.74);padding:.3rem .85rem;border-radius:2rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);line-height:1.3}
+/* 21 first card ("How it works") on the smallest iPhone: all three steps and both pace buttons in view */
+@media (max-height:600px) and (orientation:portrait){.card.first{display:block;overflow-y:auto}.card.first .cb{overflow:visible}}
+@media (max-width:340px){html:not(.big) .first h2{font-size:1.45rem;padding:0 2.7rem}html:not(.big) .first .cb{padding-top:.9rem}html:not(.big) .steps3{gap:.3rem;margin-top:.4rem}html:not(.big) .steps3 .spic{width:3.6rem;height:2.85rem}html:not(.big) .steps3 .spic canvas{width:2.85rem}html:not(.big) .first .sub3{margin:.1rem 0 .8rem;font-size:1.2rem}html:not(.big) .first .acts .note{margin-top:.3rem}html:not(.big) .first .acts{padding-bottom:.8rem}html:not(.big) .opt{padding:1rem .4rem .55rem}}
+/* 22 Large text on narrow phones: trail names keep their size (stars drop to the line below, as on the smallest phones) */
+@media (max-width:400px){html.big .trail{flex-wrap:wrap}html.big .trail .nm{flex-basis:calc(100% - 4.2rem)}html.big .trail>.sfm{flex-direction:row;align-items:center;margin:.1rem 0 .1rem 3.8rem}html.big .trail>.sfm .fm{margin:0 0 0 .4rem}html.big .trail>.stars{margin:.1rem 0 .1rem 3.8rem}}
+@media (max-width:340px){.trail>.sfm{flex-direction:row;align-items:center;margin:.1rem 0 .1rem 3.8rem}.trail>.sfm .fm{margin:0 0 0 .4rem}}
+/* 23 Large text on narrow phones: numbers stay inside the dark summary bar; long item names wrap inside their card */
+@media (max-width:360px){html.big .chero .hs b{font-size:1.4rem}}
+.wi .wt b,.wi .wt span{overflow-wrap:break-word}
+@media (max-width:360px){html.big .wi:not(.up){grid-template-columns:3.2rem 1fr;grid-column-gap:.5rem;padding:.6rem .55rem .65rem}html.big .wi:not(.up) canvas{width:3.2rem;height:3.2rem}}
+/* Large text: the first card scrolls as one piece on every phone, so the steps are not squeezed into a small window */
+@media (max-height:900px) and (orientation:portrait){html.big .card.first{display:block;overflow-y:auto}html.big .card.first .cb{overflow:visible}}
+/* 1b the same with Large text: tiles stack icon over label, so the menu can give the title its half of the screen */
+@media (orientation:landscape) and (max-height:520px) and (min-height:361px){html.big .tiles.t4 .tile{flex-direction:column;min-height:3.4rem;padding:.3rem .1rem;line-height:1.1}html.big .tiles.t4 .tile .ic{margin:0 0 .15rem}}
+@media (orientation:landscape) and (max-height:520px){.menu{flex:1.3 1 0}.credit{font-size:.8rem}}
+@media (orientation:landscape) and (max-height:360px){html.big .title h1{font-size:clamp(1.4rem,5vw,3rem)}html.big .title .hero{padding:0 .3rem}}
+

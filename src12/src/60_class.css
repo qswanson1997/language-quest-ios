@@ -1,0 +1,72 @@
+/* ===== 1.2: learners, word list, Teacher view ===== */
+/* who is playing: on the title only when there are two or more */
+.who{min-width:0}
+.who p{margin:0 0 .3rem;font-weight:800;font-size:.95rem;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+.who>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem}
+.who.more>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lc{position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:0;min-height:3rem;padding:.25rem .4rem;border-radius:.9rem;background:rgba(13,26,41,.82);color:#fff;font-weight:800;font-size:.95rem;line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.lc canvas{width:2.1rem;height:2.1rem;flex:none;background:var(--paper);border-radius:50%}
+.lc span{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lc{flex-direction:column;gap:.1rem;font-size:.82rem;padding:.25rem .2rem}
+.lc span{width:100%}
+.lc.on{background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 3px var(--gold),0 0 0 2px var(--gold)}
+.lc i{position:absolute;top:-.3rem;right:-.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center}
+.lc i .ic{width:.8rem;height:.8rem;margin:0}
+/* short screens: make room so Start stays in sight */
+.title.haswho .hero{padding-top:.2rem;padding-bottom:.4rem}
+@media (max-height:760px){.title.haswho{padding-top:calc(.6rem + var(--st))}.title.haswho .wod{display:none}.title.haswho h1{font-size:clamp(2rem,10vw,3rem)}.title.haswho .hero .wave{display:none}.title.haswho .menu{gap:.5rem}.title.haswho .btn.go{min-height:3.6rem}}
+@media (max-height:660px) and (orientation:portrait){.title.haswho .hero .sub{display:none}.title.haswho .who p{display:none}.title.haswho .hero{padding:0 2.4rem .2rem;min-height:2.6rem}.title.haswho h1{font-size:1.45rem}
+  .title.haswho .who.more .lc canvas{width:1.6rem;height:1.6rem}.title.haswho .who.more .lc{min-height:2.9rem;line-height:1.05}}
+/* learners page */
+.pls{list-style:none;margin:.6rem 0 .9rem;padding:0;display:grid;gap:.6rem}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:1rem;padding:.6rem;box-shadow:inset 0 0 0 2px var(--cream2),0 2px 0 var(--line)}
+.pl canvas{width:3rem;height:3rem;flex:none;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 2px var(--cream2)}
+.pl .pi{flex:1;min-width:0;display:block}.pl .pi b{display:block;font-size:1.15rem;overflow-wrap:anywhere}.pl .pi span{display:block;font-size:.9rem;font-weight:600;color:var(--muted);line-height:1.35}
+.pl .pa{display:flex;gap:.5rem;width:100%}.pl .pa .btn{min-height:3rem;font-size:1rem;padding:.3rem .4rem}
+.pl.pick.on{box-shadow:inset 0 0 0 3px var(--gold-d),0 2px 0 var(--line);background:#fff3d0}
+/* name and picture */
+#lqform{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+#lqform label,#lqmk{font-weight:800;font-size:1.15rem;color:var(--cedar-d);margin:0}
+#lqname{width:100%;min-width:0;min-height:3.3rem;font:700 1.2rem var(--f);color:var(--ink);background:#fff;border:2px solid var(--cedar);border-radius:.9rem;padding:.4rem .8rem;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.mk{aspect-ratio:1;min-width:0;border-radius:1rem;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);display:flex;align-items:center;justify-content:center;padding:.3rem}
+.mk canvas{width:100%;max-width:4rem;height:auto}
+.mk.on{background:#fff3d0;box-shadow:inset 0 0 0 4px var(--gold-d)}
+.card .btn.red{min-height:3.3rem}
+.lqrm .cb canvas{width:4.6rem;height:4.6rem;margin:0 auto;display:block}.lqrm h2{overflow-wrap:anywhere;font-size:1.4rem}
+@media (max-height:600px){.lqrm .cb canvas{display:none}}
+/* Teacher view and Settings */
+.tvp .chero.hstat+.chero.hstat{margin-top:.5rem}.tvp .hstat .hs{min-width:0}.tvp .hstat .hs span{overflow-wrap:break-word}
+.tvp .sub3.tvn{font-size:1.45rem;border-top:3px solid var(--cream2);padding-top:.7rem;margin-top:1.3rem;overflow-wrap:anywhere}
+.tvb{margin-top:.7rem}.sum.tvf{margin-top:1rem;font-size:.9rem}
+.lqer{display:grid;gap:.6rem}
+/* word list */
+.wlph{display:none}
+.lqwl h3{font-size:1.3rem;color:var(--cedar-d);margin:1.2rem 0 .4rem}
+.lqwl ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.lqwl li{display:flex;align-items:flex-start;gap:.7rem;background:var(--paper);border-radius:1rem;padding:.5rem .6rem;box-shadow:inset 0 0 0 2px var(--cream2);min-width:0}
+.lqwl li canvas{width:3.4rem;height:3.4rem;flex:none;background:#fff;border-radius:.7rem}
+.lqwl li div{flex:1;min-width:0}.lqwl li b,.lqwl li span,.lqwl li small{display:block;overflow-wrap:break-word}
+.wlw{font-family:var(--f);font-size:1.3rem;line-height:1.45;font-weight:700}
+.wlm{font-weight:700;line-height:1.3}.wll{font-size:.86rem;font-weight:600;color:var(--muted);line-height:1.45}
+.lqwl small{font-size:.86rem;line-height:1.4;margin-top:.15rem;color:var(--ink)}
+.lqwl .btn.line{margin-top:.6rem}
+@media (min-width:640px){.lqwl ul{grid-template-columns:1fr 1fr}}
+/* print: clean letter pages */
+@page{size:letter;margin:.5in}
+@media print{
+  html,html.big{font-size:10.5pt!important}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  #app,#screen{position:static!important;overflow:visible!important;height:auto!important}
+  #modal,#toast{display:none!important}
+  .page.lqwl{background:#fff;min-height:0;padding:0;color:#000}
+  .lqwl .bar,.lqwl .wlsc{display:none!important}
+  .lqwl .wrap{max-width:none;padding:0}
+  .wlph{display:block;text-align:center;margin:0 0 .4rem}.wlph h1{font-size:18pt;margin:0}.wlph p{margin:.1rem 0 0}
+  .lqwl h3{font-size:13pt;color:#000;margin:.7rem 0 .25rem;border-bottom:1.5pt solid #000;break-after:avoid;page-break-after:avoid}
+  .lqwl ul{display:block;font-size:0}
+  .lqwl li{display:inline-flex;width:49%;margin:0 1% 4pt 0;vertical-align:top;font-size:10.5pt;background:#fff;box-shadow:none;border:.75pt solid #999;border-radius:6pt;padding:4pt 6pt;break-inside:avoid;page-break-inside:avoid}
+  .lqwl li canvas{width:36pt;height:36pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wlw{font-size:13pt}.wll{color:#333;font-size:8.5pt}.lqwl small{font-size:8.5pt}
+  .lqwl .more{color:#333;font-size:9pt;margin:.6rem 0 0}
+}

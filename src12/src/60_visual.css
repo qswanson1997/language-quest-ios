@@ -1,0 +1,9 @@
+
+/* ===== 1.2 small display fixes (visual) ===== */
+/* the spark on practice, Daily Tide and bright-star results: a solid gold spark (it was drawn with no fill and no line, so it could not be seen) */
+.sparkline:not(.lit) .spk{fill:var(--gold)}
+/* start screen: the shade that was already at the top of the sky stays deeper until just below the line under the title, then clears; the line reads at 4.5:1 or better over all 30 skies */
+@media (orientation:portrait){.title{background:linear-gradient(rgba(8,16,28,.64),rgba(8,16,28,.56) 31%,rgba(8,16,28,.12) 43%,rgba(8,16,28,.06) 47%,rgba(8,16,28,.55) 62%,rgba(8,16,28,.86))}}
+.title .sub{text-wrap:balance}
+/* word cards: a hair more room so a tall letter's comma never comes near the line above it */
+.teachw.word{padding-top:.14rem}
