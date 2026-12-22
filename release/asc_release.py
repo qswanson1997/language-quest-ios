@@ -47,7 +47,13 @@ if state in ("WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "RE
 
 print("2. Finding build", BUILD)
 bs = call("GET", "/v1/builds?filter[app]=%s&filter[version]=%s&filter[preReleaseVersion.version]=%s&limit=5" % (APP_ID, BUILD, VERSION))["data"]
-if not bs: print("   No build %s (%s) found in App Store Connect." % (VERSION, BUILD)); sys.exit(1)
+if not bs:
+    print("   No build %s (%s) found in App Store Connect." % (VERSION, BUILD))
+    try:
+        for x in call("GET", "/v1/builds?filter[app]=%s&sort=-uploadedDate&limit=4" % APP_ID)["data"]:
+            xa = x["attributes"]; print("   latest on record: build", xa.get("version"), xa.get("processingState"), xa.get("uploadedDate"))
+    except Exception as e: print("   (could not list builds: %s)" % str(e)[:120])
+    sys.exit(1)
 b = bs[0]; ba = b["attributes"]
 print("   build state:", ba.get("processingState"), "| expired:", ba.get("expired"), "| encryption answer:", ba.get("usesNonExemptEncryption"))
 if ba.get("processingState") != "VALID" or ba.get("expired"): print("   Build is not usable."); sys.exit(1)
