@@ -20,21 +20,39 @@ cv.addEventListener('pointerdown', e => {
   if (typeof palTap === 'function' && palTap(e.clientX, e.clientY)) return;      // a tap on your companion pets it and does not steer
   if (typeof harvestTap === 'function' && harvestTap(e.clientX, e.clientY)) return;      // a tap on a clam show, berry bush, school of smelt or piece of driftwood picks it
   const l = laneAt(e.clientX, e.clientY); if (l == null) return;
-  ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lane0: G.lane, hold: R.state === 'hold' };
-  steer(l, false, !onSign);
+  const p = ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lane0: G.lane, hold: R.state === 'hold' };
+  /* 1.2: a touch on a sign answers at once. A touch anywhere else waits a moment to see whether it is the start of a slide,
+     so beginning a slide on one side of the screen no longer throws the traveller to that side first. */
+  if (onSign || p.hold) steer(l, false, !onSign);
+  else { p.tapL = l; p.tm = setTimeout(() => { if (ptr === p && !p.drag && p.tapL != null) { p.tapL = null; p.tapped = true; steer(l, false, true); } }, 130); }
 });
-/* drag: hold a finger down and slide; the traveller moves one lane for each good-sized slide (about a fifth of the screen), measured from where the finger started, so small wobbles do nothing. A quick flick still moves one lane over. */
+/* slide: hold a finger down and slide. Each lane takes the same short slide (about an eighth of the screen), measured from where the last
+   move happened, so going back the other way is as easy as going forward, and sliding on past the edge lane is never "saved up". */
+function slideStep(p, s) { const l = clamp(G.lane + s, -1, 1); p.moved = true; if (l !== G.lane) steer(l, true); }
 cv.addEventListener('pointermove', e => {
-  if (!ptr || e.pointerId !== ptr.id || ptr.hold || !R || G.paused) return;
-  const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
-  if (!ptr.drag) { if (Math.abs(dx) < 24 || Math.abs(dx) < Math.abs(dy) * 1.2) return; ptr.drag = true; ptr.off = 0; try { cv.setPointerCapture(e.pointerId); } catch (err) { } }
+  const p = ptr; if (!p || e.pointerId !== p.id || p.hold || !R || G.paused) return;
+  const x = e.clientX, dx = x - p.x, dy = e.clientY - p.y;
+  if (!p.drag) {
+    if (Math.abs(dx) < 16 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    p.drag = true; clearTimeout(p.tm); p.tapL = null; p.ax = p.x; p.dir = 0; p.ext = x;
+    if (p.tapped && G.lane !== p.lane0) steer(p.lane0, true);      // the touch had already moved the traveller: the slide starts from where they were
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { }
+  }
   e.preventDefault();
-  const step = clamp(G.W * .2, 70, 130), o = dx / step;
-  if (Math.abs(o - ptr.off) > .72) { const n = Math.round(o), l = clamp(ptr.lane0 + n, -1, 1); ptr.off = n; if (l !== G.lane) { ptr.moved = true; steer(l, true); } }
+  const T = clamp(G.W * .13, 44, 84), T0 = T * .7, TR = T * .8;
+  for (let k = 0; k < 4; k++) {
+    if (!p.dir) { const d = x - p.ax; if (Math.abs(d) < T0) break; p.dir = d > 0 ? 1 : -1; p.ax += p.dir * T0; p.ext = x; slideStep(p, p.dir); continue; }
+    if ((x - p.ext) * p.dir > 0) p.ext = x;
+    if ((x - p.ax) * p.dir >= T) { p.ax += p.dir * T; slideStep(p, p.dir); }
+    else if ((p.ext - x) * p.dir >= TR) { p.dir = -p.dir; p.ax = p.ext + p.dir * TR; p.ext = x; slideStep(p, p.dir); }
+    else break;
+  }
 });
 const ptrEnd = e => {
-  if (!ptr || e.pointerId !== ptr.id) return; const p = ptr; ptr = null;
-  if (e.type === 'pointerup' && p.drag && !p.moved && !p.hold && R && !G.paused) { const dx = e.clientX - p.x; if (Math.abs(dx) > 40 && performance.now() - p.t < 350) steer(clamp(p.lane0 + (dx > 0 ? 1 : -1), -1, 1), true); }
+  if (!ptr || e.pointerId !== ptr.id) return; const p = ptr; ptr = null; clearTimeout(p.tm);
+  if (e.type !== 'pointerup' || p.hold || !R || G.paused) return;
+  if (!p.drag) { if (p.tapL != null) steer(p.tapL, false, true); return; }      // a plain tap away from the signs steers to that side
+  if (!p.moved) { const dx = e.clientX - p.x; if (Math.abs(dx) >= 16 && performance.now() - p.t < 300) steer(clamp(G.lane + (dx > 0 ? 1 : -1), -1, 1), true); }      // a short quick flick
 };
 cv.addEventListener('pointerup', ptrEnd); cv.addEventListener('pointercancel', ptrEnd);
 cv.addEventListener('contextmenu', e => e.preventDefault());

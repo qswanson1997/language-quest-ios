@@ -594,7 +594,7 @@ function burst(x, y, n, star) {
 function stepWorld(dt) {
   const th = G.th;
   G.v = lerp(G.v, G.vT, 1 - Math.exp(-dt * 5)); const dz = G.v * dt; G.dist += dz;
-  G.px = lerp(G.px, G.lane, 1 - Math.exp(-dt * 11)); G.camX = lerp(G.camX, G.px * .12, 1 - Math.exp(-dt * 6));
+  G.px = lerp(G.px, G.lane, 1 - Math.exp(-dt * 15)); G.camX = lerp(G.camX, G.px * .12, 1 - Math.exp(-dt * 6));
   if (G.cheer > 0) G.cheer = Math.max(0, G.cheer - dt * 1.25);
   for (const o of G.objs) o.z -= dz;
   G.objs = G.objs.filter(o => o.z > 1.22 && !o.dead);

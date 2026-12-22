@@ -42,8 +42,27 @@ if ver is None:
     print("   created version", VERSION)
 vid = ver["id"]; state = ver["attributes"].get("appStoreState") or ver["attributes"].get("appVersionState")
 print("   version state:", state)
-if state in ("WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "READY_FOR_SALE", "READY_FOR_DISTRIBUTION"):
-    print("Already submitted or live. Nothing to do."); sys.exit(0)
+if state == "WAITING_FOR_REVIEW":
+    # A newer build replaces the one waiting for review: take the version back, then carry on and send it again.
+    cur = call("GET", "/v1/appStoreVersions/%s/build" % vid, ok_fail=True)
+    curb = ((cur or {}).get("data") or {}).get("attributes", {}).get("version")
+    print("   build waiting for review:", curb)
+    if str(curb) == str(BUILD): print("That build is already waiting for review. Nothing to do."); sys.exit(0)
+    nb = call("GET", "/v1/builds?filter[app]=%s&filter[version]=%s&filter[preReleaseVersion.version]=%s&limit=5" % (APP_ID, BUILD, VERSION))["data"]
+    if not nb or nb[0]["attributes"].get("processingState") != "VALID":
+        print("   The new build %s is not ready at Apple yet. Leaving the current submission alone." % BUILD); sys.exit(1)
+    import time
+    for sb in call("GET", "/v1/reviewSubmissions?filter[app]=%s&filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW&limit=5" % APP_ID)["data"]:
+        call("PATCH", "/v1/reviewSubmissions/" + sb["id"], {"data": {"type": "reviewSubmissions", "id": sb["id"], "attributes": {"canceled": True}}})
+        print("   took the waiting submission back")
+    for _ in range(40):
+        time.sleep(6)
+        va = call("GET", "/v1/appStoreVersions/" + vid)["data"]["attributes"]; state = va.get("appStoreState") or va.get("appVersionState")
+        if state in ("DEVELOPER_REJECTED", "PREPARE_FOR_SUBMISSION", "REJECTED"): break
+    print("   version state now:", state)
+    if state not in ("DEVELOPER_REJECTED", "PREPARE_FOR_SUBMISSION", "REJECTED"): print("   Apple has not released the version yet. Run again in a few minutes."); sys.exit(1)
+elif state in ("IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "READY_FOR_SALE", "READY_FOR_DISTRIBUTION"):
+    print("Already in review or live. Nothing to do."); sys.exit(0)
 
 print("2. Finding build", BUILD)
 bs = call("GET", "/v1/builds?filter[app]=%s&filter[version]=%s&filter[preReleaseVersion.version]=%s&limit=5" % (APP_ID, BUILD, VERSION))["data"]
