@@ -1,9 +1,33 @@
-Words now come back on the day you need them, so they stay with you.
-- Smarter review: a word you miss returns until you get it right, and words you know come back days later.
-- New kinds of signs on the later trails, and more to earn after the last trail.
+Version 1.2 helps the words stay with you.
+
+LEARNING
+- Words come back on the day you need them: the next day, then a few days later, then weeks later.
+- A word you miss returns on the same trail until you get it right.
+- You are no longer tested on a word the moment you meet it.
+- Signs now show which language a word is from.
+- Daily Tide asks you to recall words you know well.
+
+FAMILIES AND CLASSROOMS
 - Add up to six learners on one device. Each keeps their own progress.
-- A word list and a clearer Teacher view for families and classrooms.
-- Daily Tide gives more, with gifts for coming back.
-- A new look for the traveller and the animal companions.
+- A full word list of all 72 words.
+- A clearer Teacher view for each learner and for the whole group.
+
+TRAILS AND REWARDS
+- New kinds of signs on the later trails.
+- More to do after the last trail: the Canoe Journey, bright stars and Daily Tide are easier to find.
+- The Canoe Journey saves your place.
+- Daily Tide gives more sparks, with gifts for coming back.
+- Companions cost less, and bright fires are easier to earn.
+
+LOOK AND FEEL
 - The marks on Lower Chehalis letters now sit where they belong.
-- No accounts, no ads, works offline.
+- A new look for the traveller and animated animal companions.
+- Things you carry now show in your canoe.
+- Five word pictures redrawn, and richer grey-day weather.
+- Easier-to-read text on the title screen.
+
+FIXES
+- Faster, more reliable start with no internet.
+- Small layout and display fixes.
+
+Still no accounts, no ads, and it works offline.
